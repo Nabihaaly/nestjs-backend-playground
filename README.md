@@ -5,94 +5,157 @@
 [circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
 [circleci-url]: https://circleci.com/gh/nestjs/nest
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Explored NestJS and honestly really liked it, it feels very similar to .NET in terms of architecture, and since OOP is my favorite paradigm, this def became one of my favorite frameworks.
 
-## Description
+It provides a well-structured and scalable architecture that makes backend development more organized and maintainable. Definitely worth trying if you haven’t explored it yet.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+### Why NestJS over traditional Express.js
+NestJS helps solve several limitations of Express.js by providing a more structured and scalable architecture.
+- Express.js is unopinionated → It gives full flexibility, but lacks a defined structure. This often leads to inconsistent codebases where different developers follow different patterns, making large-scale applications harder to maintain and scale.
+- NestJS is opinionated → It enforces a clear architecture (Modules, Controllers, Services), improving consistency, maintainability, and scalability, though with slightly less flexibility.
 
-## Project setup
+### Benefits of NestJS
+- Full support for TypeScript out of the box
+- Built-in Dependency Injection system for better code organization
+- Easy integration with WebSockets, GraphQL, and Microservices
+- Encourages scalable and maintainable application structure
+- Strong and actively growing community support
 
-```bash
-$ npm install
+## Key Concepts Learned
+
+This project helped in understanding how NestJS organizes backend applications in a clean and scalable way.
+
+## CLI and Project Structure
+
+NestJS CLI is used to generate and manage application structure.
+
+Commands:
+```
+nest g controller
+nest g service
+nest g module
+npm run start:dev
 ```
 
-## Compile and run the project
+## Folder Structure
 
-```bash
-# development
-$ npm run start
+- `dist/` → compiled production build  
+- `node_modules/` → project dependencies  
+- `src/` → main source code  
+- `main.ts` → application entry point  
+- `app.module.ts` → root module  
+- `app.service.ts` → basic service logic  
+- `test/` → testing files  
+- `.gitignore` → ignored files for Git  
+- `tsconfig.json` → TypeScript configuration  
+- `nest-cli.json` → Nest CLI configuration  
 
-# watch mode
-$ npm run start:dev
+## Core Architecture
 
-# production mode
-$ npm run start:prod
+### Controllers
+- Handle incoming HTTP requests  
+- Define application routes  
+- Act as a bridge between client and business logic  
+
+### Services
+- Contain business logic  
+- Reusable across the application  
+- Injected using Dependency Injection  
+- Marked with `@Injectable()`  
+
+### Modules
+- Organize application into logical features  
+- Every NestJS app has at least one module  
+- Root module connects all modules together  
+
+## Decorators
+
+Decorators are special functions prefixed with `@` that add metadata to classes, methods, or parameters.
+
+Common examples:
+- `@Controller()`  
+- `@Get()`  
+- `@Injectable()`  
+
+They are used for routing, dependency injection, validation, and more.
+
+## Dependency Injection
+
+NestJS automatically handles dependency injection.
+
+- No manual object creation required  
+- Promotes loose coupling  
+- Improves testability and maintainability  
+
+## DTOs and Validation
+
+DTOs define the structure of data sent to the backend.
+
+Validation is handled using:
+- `class-validator`  
+- `class-transformer`  
+- `npm install class-validator class-transformer`
+
+
+Since TypeScript types do not exist at runtime, validation pipes are used to enforce data correctness.
+
+## Pipes
+
+Pipes run before the controller and are used for:
+- Validation  
+- Data transformation  
+- Cleaning input data  
+
+They can be built-in or custom depending on the use case.
+
+## Guards
+
+Guards are used for authentication and authorization.
+
+- Decide whether a request should be allowed or not  
+- Implement `CanActivate` interface  
+- Common use cases: JWT authentication and role-based access control  
+
+## Authentication (JWT Flow)
+
+Basic flow:
+```
+User → Login → JWT Generated → Client Stores Token → Request → Guard → Strategy → Controller
 ```
 
-## Run tests
+### Components:
+- AuthService → handles login and registration  
+- JWT Service → creates tokens  
+- JwtStrategy → validates tokens  
+- JwtAuthGuard → protects routes  
+- bcrypt → password hashing  
 
-```bash
-# unit tests
-$ npm run test
+### Tokens:
+- Access Token → short-lived (e.g. 15 minutes)  
+- Refresh Token → long-lived (e.g. 7 days)  
 
-# e2e tests
-$ npm run test:e2e
 
-# test coverage
-$ npm run test:cov
+## Role-Based Access Control (RBAC)
+
+RBAC is used to control access based on user roles.
+
+- Implemented using custom decorators and guards  
+- Common roles: `admin`, `user`  
+
+
+## Database (Prisma + PostgreSQL)
+
+- Prisma is used as an ORM for type-safe database queries  
+- PostgreSQL is used as the relational database  
+- Supabase / Neon can be used for cloud hosting  
+
+### Prisma Commands
+```
+npx prisma db push
+npx prisma generate
+npx prisma migrate dev
 ```
 
-## Deployment
+## Key Takeaway
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+NestJS provides a structured backend architecture inspired by OOP principles. It enforces clean code organization, scalability, and maintainability, making it suitable for production-level applications.
